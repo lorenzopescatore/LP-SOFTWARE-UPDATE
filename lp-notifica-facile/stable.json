@@ -1,9 +1,9 @@
 {
   "app": "lp-notifica-facile",
-  "version": "3.0.0",
-  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-notifica-facile-v3.0.0/LP_NOTIFICA_FACILE.exe",
-  "sha256": "65066cd300889f5f2412706afe6fea78194171e3e5cfe90918e0ab141cdb1919",
-  "size": 16261120,
-  "notes": "VERSIONE 3. Correzioni per chiusura del programma, icona e riavvio dopo aggiornamento.",
-  "signature": "5y8W9p3A6o/5jLvd1BqmEvJtmm4xCOfubl6QLlgfybYVLSw2BO3Mczf8vK5pIYj/aw8g5iimOlLjjo8Ky9h1CA=="
+  "version": "4.0.0",
+  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-notifica-facile-v4.0.0/LP_NOTIFICA_FACILE.exe",
+  "sha256": "cca43ffea6ddd57310b02a6155030f2da7621748b5461a242bd8e113b39a76b8",
+  "size": 16252928,
+  "notes": "VERSIONE 4. Revisione dei backup, del riavvio e della gestione dei processi associati. Collaudo Windows da effettuare.",
+  "signature": "OPtVAU6n5cQ1ugkiRa9KxzJOsnFOWh9H7Ls98D9GrbS7Vvi5K1kkMoNDS6qeUDHejt5uoV3A9tqvKRmnj0BsBQ=="
 }
