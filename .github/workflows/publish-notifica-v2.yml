@@ -1,0 +1,29 @@
+name: Pubblica LP Notifica Facile Versione 2
+on:
+  push:
+    branches: [notifica-release-2]
+    paths: ['notifica-versione-2/ready.txt']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recupera pacchetto della release
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Ricostruisci e verifica eseguibile
+        run: |
+          set -euo pipefail
+          cat notifica-versione-2/parts/part-* | gzip -dc > LP_NOTIFICA_FACILE.exe
+          echo '9d5f4aca4c80a431d1f1e7e876cb8bf7ea610d47553ac53123e127db619fb702  LP_NOTIFICA_FACILE.exe' | sha256sum --check
+      - name: Pubblica release dedicata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create lp-notifica-facile-v2.0.0 LP_NOTIFICA_FACILE.exe --repo lorenzopescatore/LP-SOFTWARE-UPDATE --target main --prerelease --latest=false --title 'LP NOTIFICA FACILE - VERSIONE 2' --notes 'Aggiornamento automatico e chiusura del programma.'
+          mkdir -p verification
+          gh release download lp-notifica-facile-v2.0.0 --repo lorenzopescatore/LP-SOFTWARE-UPDATE --pattern LP_NOTIFICA_FACILE.exe --dir verification
+          echo '9d5f4aca4c80a431d1f1e7e876cb8bf7ea610d47553ac53123e127db619fb702  verification/LP_NOTIFICA_FACILE.exe' | sha256sum --check
