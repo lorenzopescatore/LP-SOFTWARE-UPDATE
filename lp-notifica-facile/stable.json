@@ -1,9 +1,9 @@
 {
   "app": "lp-notifica-facile",
-  "version": "4.0.0",
-  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-notifica-facile-v4.0.0/LP_NOTIFICA_FACILE.exe",
-  "sha256": "cca43ffea6ddd57310b02a6155030f2da7621748b5461a242bd8e113b39a76b8",
-  "size": 16252928,
-  "notes": "VERSIONE 4. Revisione dei backup, del riavvio e della gestione dei processi associati. Collaudo Windows da effettuare.",
-  "signature": "OPtVAU6n5cQ1ugkiRa9KxzJOsnFOWh9H7Ls98D9GrbS7Vvi5K1kkMoNDS6qeUDHejt5uoV3A9tqvKRmnj0BsBQ=="
+  "version": "5.0.0",
+  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-notifica-facile-v5.0.0/LP_NOTIFICA_FACILE.exe",
+  "sha256": "c23eef3ddc136689d5941d1a19e2c12bdafce61224df4ddabd8c4f5ae1b9ad78",
+  "size": 16080384,
+  "notes": "VERSIONE 5. Ripristino della base stabile e revisione aggiornamenti. Collaudo Windows da effettuare.",
+  "signature": "EDyJ7bjnNV1ZTAcwyR38uTSCp7947FM5hEl1T9fajfyvQZ/yMeB8x1qf0df+cJh83JB4hhe1xUwXkPYK/REoBg=="
 }
