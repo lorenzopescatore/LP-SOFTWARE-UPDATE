@@ -1,0 +1,29 @@
+name: Pubblica LP Notifica Facile Versione 4
+on:
+  push:
+    branches: [notifica-release-4]
+    paths: ['notifica-versione-4/ready.txt']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recupera pacchetto della release
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Ricostruisci e verifica eseguibile
+        run: |
+          set -euo pipefail
+          cat notifica-versione-4/parts/part-* | gzip -dc > LP_NOTIFICA_FACILE.exe
+          echo 'cca43ffea6ddd57310b02a6155030f2da7621748b5461a242bd8e113b39a76b8  LP_NOTIFICA_FACILE.exe' | sha256sum --check
+      - name: Pubblica release dedicata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create lp-notifica-facile-v4.0.0 LP_NOTIFICA_FACILE.exe --repo lorenzopescatore/LP-SOFTWARE-UPDATE --target main --prerelease --latest=false --title 'LP NOTIFICA FACILE - VERSIONE 4' --notes 'Revisione del backup, del riavvio e dei processi associati. Collaudo finale Windows da effettuare.'
+          mkdir -p verification
+          gh release download lp-notifica-facile-v4.0.0 --repo lorenzopescatore/LP-SOFTWARE-UPDATE --pattern LP_NOTIFICA_FACILE.exe --dir verification
+          echo 'cca43ffea6ddd57310b02a6155030f2da7621748b5461a242bd8e113b39a76b8  verification/LP_NOTIFICA_FACILE.exe' | sha256sum --check
