@@ -1,9 +1,9 @@
 {
   "app": "lp-notifica-facile",
-  "version": "2.0.0",
-  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-notifica-facile-v2.0.0/LP_NOTIFICA_FACILE.exe",
-  "sha256": "9d5f4aca4c80a431d1f1e7e876cb8bf7ea610d47553ac53123e127db619fb702",
-  "size": 16254976,
-  "notes": "VERSIONE 2. Chiusura del programma e procedura di aggiornamento automatico.",
-  "signature": "I20v/giZcmLZpfb3K+eShEZRod6y2YXhn/qLrjvKWn1w7h4hhYVzYMftI7Nmqtsh8CEyv9gHN8F0OxhL2hVHBw=="
+  "version": "3.0.0",
+  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-notifica-facile-v3.0.0/LP_NOTIFICA_FACILE.exe",
+  "sha256": "65066cd300889f5f2412706afe6fea78194171e3e5cfe90918e0ab141cdb1919",
+  "size": 16261120,
+  "notes": "VERSIONE 3. Correzioni per chiusura del programma, icona e riavvio dopo aggiornamento.",
+  "signature": "5y8W9p3A6o/5jLvd1BqmEvJtmm4xCOfubl6QLlgfybYVLSw2BO3Mczf8vK5pIYj/aw8g5iimOlLjjo8Ky9h1CA=="
 }
