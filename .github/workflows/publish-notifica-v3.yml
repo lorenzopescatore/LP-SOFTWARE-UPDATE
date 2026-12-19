@@ -1,0 +1,29 @@
+name: Pubblica LP Notifica Facile Versione 3
+on:
+  push:
+    branches: [notifica-release-3]
+    paths: ['notifica-versione-3/ready.txt']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recupera pacchetto della release
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Ricostruisci e verifica eseguibile
+        run: |
+          set -euo pipefail
+          cat notifica-versione-3/parts/part-* | gzip -dc > LP_NOTIFICA_FACILE.exe
+          echo '65066cd300889f5f2412706afe6fea78194171e3e5cfe90918e0ab141cdb1919  LP_NOTIFICA_FACILE.exe' | sha256sum --check
+      - name: Pubblica release dedicata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create lp-notifica-facile-v3.0.0 LP_NOTIFICA_FACILE.exe --repo lorenzopescatore/LP-SOFTWARE-UPDATE --target main --prerelease --latest=false --title 'LP NOTIFICA FACILE - VERSIONE 3' --notes 'Correzioni per chiusura del programma, icona e riavvio dopo aggiornamento. Collaudo finale Windows da effettuare.'
+          mkdir -p verification
+          gh release download lp-notifica-facile-v3.0.0 --repo lorenzopescatore/LP-SOFTWARE-UPDATE --pattern LP_NOTIFICA_FACILE.exe --dir verification
+          echo '65066cd300889f5f2412706afe6fea78194171e3e5cfe90918e0ab141cdb1919  verification/LP_NOTIFICA_FACILE.exe' | sha256sum --check
