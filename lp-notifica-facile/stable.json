@@ -1,9 +1,9 @@
 {
   "app": "lp-notifica-facile",
-  "version": "5.0.0",
-  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-notifica-facile-v5.0.0/LP_NOTIFICA_FACILE.exe",
-  "sha256": "c23eef3ddc136689d5941d1a19e2c12bdafce61224df4ddabd8c4f5ae1b9ad78",
-  "size": 16080384,
-  "notes": "VERSIONE 5. Ripristino della base stabile e revisione aggiornamenti. Collaudo Windows da effettuare.",
-  "signature": "EDyJ7bjnNV1ZTAcwyR38uTSCp7947FM5hEl1T9fajfyvQZ/yMeB8x1qf0df+cJh83JB4hhe1xUwXkPYK/REoBg=="
+  "version": "6.0.0",
+  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-notifica-facile-v6.0.0/LP_NOTIFICA_FACILE.exe",
+  "sha256": "e45990afebe3b9af4e9012712a319c0ad225b5193d72a9833a8a795c4fcd93da",
+  "size": 16084992,
+  "notes": "VERSIONE 6. Correzione icona barra delle applicazioni. Collaudo Windows da effettuare.",
+  "signature": "mbxDRZcU0QUUlEo43GScTnxJxSEI+iYj4AnCNzA8Ek3fSwIz+5PjGEo9bzJcsHK5Vil77Kzpsh6KMmlgcnhlAg=="
 }
