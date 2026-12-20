@@ -1,9 +1,9 @@
 {
   "app": "lp-firma-facile",
-  "version": "4",
-  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-firma-facile-v4/LP_FIRMA_FACILE.exe",
-  "sha256": "d818bb7b3c9cb610014c1d8dbdc844844ac49c65f7d47f2486baff1b5b577c86",
+  "version": "5",
+  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-firma-facile-v5/LP_FIRMA_FACILE.exe",
+  "sha256": "fc45ff153ae2b42b1c2f62077e239b5b1b06c50640d0c2a95f79dce9f67a7649",
   "size": 8004608,
-  "notes": "VERSIONE 4. Aggiornamento diretto dalla finestra di avviso, senza aprire le Impostazioni. Indicatore di avanzamento download. Firma PAdES/CAdES invariata.",
-  "signature": "Q1ap8uRaYrYaaJe6g2j68AbTdo9rFYdaSBTGqtFOmJ+MOxi5lyZY36+8VheUJqS9iJSMOQl/cxoy6kQPvpTTBg=="
+  "notes": "VERSIONE 5. Release di collaudo del sistema di aggiornamento automatico introdotto nella Versione 4. Funzioni di firma e verifica invariate.",
+  "signature": "e/BlK4skpcllR5wQZNfTdj7FRoWLFUvWsOUR7bAWIXzS7FA6kSRYhDMnf4NyWX1mHgmmn2SYn3p4PusNeKb5Dg=="
 }
