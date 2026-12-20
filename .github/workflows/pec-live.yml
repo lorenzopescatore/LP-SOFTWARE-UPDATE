@@ -1,0 +1,48 @@
+name: Verifica il canale pubblico LP PEC FACILE 2 su Windows
+on:
+  push:
+    branches: [pec-release-2]
+    paths: ['pec-v2/verifica.txt']
+permissions:
+  contents: read
+jobs:
+  collaudo:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    env:
+      EXE_SHA: b9a7ebee5b546d560b5e708f3ef38677d79e88678e770b031a73bd64cd32ac42
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Scarica la versione pubblica e controlla la firma del manifesto
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $url = 'https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-pec-facile-v2/LP_PEC_FACILE.exe'
+          Invoke-WebRequest -Uri $url -OutFile 'LP_PEC_FACILE.exe' -MaximumRetryCount 3
+          node pec-v2/check-release.cjs LP_PEC_FACILE.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Firma o checksum non valido' }
+      - name: Verifica EXE, versione, finestra aggiornamenti e canale stabile attivo
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'Prova PEC 2')
+          $report = Join-Path $dir.FullName 'result.json'
+          $process = Start-Process -FilePath '.\LP_PEC_FACILE.exe' -ArgumentList ('--root "{0}" --self-test "{1}"' -f $dir.FullName, $report) -PassThru -Wait
+          if ($process.ExitCode -ne 0) { throw 'Test di avvio non riuscito' }
+          $r = Get-Content -Raw $report | ConvertFrom-Json
+          if ($r.release -cne '2' -or !$r.update_check -or !$r.worker_connected) { throw 'Esito incompleto' }
+          $tool = '.\LP_AGGIORNAMENTI\LP_PEC_AGGIORNA-2.exe'
+          $manifest = Get-Content -Raw 'pec-v2/stable.json' | ConvertFrom-Json
+          $success = $false
+          for ($i=0; $i -lt 12; $i++) {
+            $result = & $tool check | ConvertFrom-Json
+            if ($LASTEXITCODE -eq 0 -and $result.version -ceq '2' -and $result.newer -eq $false -and $result.signature -ceq $manifest.signature -and $result.size -eq $manifest.size) {
+              $success = $true
+              break
+            }
+            Start-Sleep -Seconds 10
+          }
+          if (!$success) { throw 'Manifesto del canale stabile non riconosciuto' }
+          Write-Host 'Canale verificato. Versione 2 riconosciuta come aggiornata dal componente distribuito.'
