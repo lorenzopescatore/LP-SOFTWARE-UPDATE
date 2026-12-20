@@ -1,9 +1,9 @@
 {
   "app": "lp-firma-facile",
-  "version": "3",
-  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-firma-facile-v3/LP_FIRMA_FACILE.exe",
-  "sha256": "69da9c276c45db13d7ee2911f65e013cc7630845b8666429801ff8240119f4e2",
-  "size": 7990784,
-  "notes": "VERSIONE 3. Numero di versione visibile nella barra superiore della schermata principale. Controllo aggiornamenti e firma PAdES/CAdES invariati.",
-  "signature": "u8KCn2kcNvv0vDMQh0gLWQLxmQsxWcImkjuuCum6cIRYxQNEMYZOASARnQRWNGljH6J5Zu+R+3ljwDP5LUsbDQ=="
+  "version": "4",
+  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-firma-facile-v4/LP_FIRMA_FACILE.exe",
+  "sha256": "d818bb7b3c9cb610014c1d8dbdc844844ac49c65f7d47f2486baff1b5b577c86",
+  "size": 8004608,
+  "notes": "VERSIONE 4. Aggiornamento diretto dalla finestra di avviso, senza aprire le Impostazioni. Indicatore di avanzamento download. Firma PAdES/CAdES invariata.",
+  "signature": "Q1ap8uRaYrYaaJe6g2j68AbTdo9rFYdaSBTGqtFOmJ+MOxi5lyZY36+8VheUJqS9iJSMOQl/cxoy6kQPvpTTBg=="
 }
