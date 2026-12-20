@@ -1,9 +1,9 @@
 {
   "app": "lp-notifica-facile",
-  "version": "6.0.0",
-  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-notifica-facile-v6.0.0/LP_NOTIFICA_FACILE.exe",
-  "sha256": "e45990afebe3b9af4e9012712a319c0ad225b5193d72a9833a8a795c4fcd93da",
-  "size": 16084992,
-  "notes": "VERSIONE 6. Correzione icona barra delle applicazioni. Collaudo Windows da effettuare.",
-  "signature": "mbxDRZcU0QUUlEo43GScTnxJxSEI+iYj4AnCNzA8Ek3fSwIz+5PjGEo9bzJcsHK5Vil77Kzpsh6KMmlgcnhlAg=="
+  "version": "8.0.0",
+  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-notifica-facile-v8.0.0/LP_NOTIFICA_FACILE.exe",
+  "sha256": "24efa1b5b8f566102eddf5ca51cac7a90cb4798856d71359663e55097ba7800a",
+  "size": 16168960,
+  "notes": "VERSIONE 8. Percorso SLpct predefinito e posizionamento coccarda PAdES. Collaudo Windows da effettuare.",
+  "signature": "n5EWyvg8ch3fousuZ8WWQCDf92zQ9A00qrr89/zxHy0kKtWzH3Tg37Mf+zN52Z1zNuww2p3oyfVpoMtBpXugDw=="
 }
