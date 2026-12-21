@@ -105,7 +105,7 @@ try {
         (Find-WindowText ([TestWindow]::Top($oldApp.Id)) $offerTitle) -eq [IntPtr]::Zero
     } 20 'Rinvio non effettuato'
     if((Get-FileHash $exe -Algorithm SHA256).Hash -ne $sha2){throw 'Modifica EXE durante il rinvio'}
-    Write-Host 'Collaudo reale: rinvio senza modifica dell’EXE verificato.'
+    Write-Host 'Collaudo reale: rinvio senza modifica del file EXE verificato.'
     $manual=Find-WindowText ([TestWindow]::Children($script:mainHandle)) 'Verifica aggiornamenti'
     if($manual -eq [IntPtr]::Zero -or ![TestWindow]::Click($manual)){throw 'Pulsante manuale non disponibile'}
     Wait-Offer

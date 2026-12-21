@@ -50,4 +50,4 @@ jobs:
         shell: pwsh
         run: |
           powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File pec-v3/prova-passaggio.ps1
-          if ($LASTEXITCODE -ne 0) { throw 'Collaudo dell’aggiornamento reale non completato' }
+          if ($LASTEXITCODE -ne 0) { throw 'Collaudo aggiornamento reale non completato' }
