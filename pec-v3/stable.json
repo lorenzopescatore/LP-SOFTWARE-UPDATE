@@ -1,0 +1,9 @@
+{
+  "app": "lp-pec-facile",
+  "version": "3",
+  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-pec-facile-v3/LP_PEC_FACILE.exe",
+  "sha256": "ed5c938006c2888f9d8ba153edf9ea12ad10c9704214be152071f65457945d94",
+  "size": 38970368,
+  "notes": "Versione 3. Collaudo del passaggio automatico dalla Versione 2. Le funzionalità PEC e il lettore universale restano invariati.",
+  "signature": "ghQCNQxYuNoaisnXCmYfqb9qV/P0V28neEDi1PoHNL98Si29M7Uf/F3pO24gIUgNVLxJl37tC1kn/afzp3S1Bg=="
+}
