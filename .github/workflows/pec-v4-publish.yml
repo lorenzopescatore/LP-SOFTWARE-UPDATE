@@ -1,0 +1,39 @@
+name: Pubblica LP PEC FACILE versione 4
+on:
+  push:
+    branches: [pec-release-4]
+    paths: ['pec-v4/publish.txt']
+permissions:
+  contents: write
+concurrency: pubblica-pec-v4
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EXE_SHA: 19ce5dcafd96e16ff09c46a7357e30bc5ed3885a026025ea13730c9486f5b596
+      TAG: lp-pec-facile-v4
+      ASSET: LP_PEC_FACILE.exe
+      TARGET: 01000401b9b7afac88b9388d33254cca0129334d
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Ricostruzione e verifica firma Ed25519, dimensione e SHA-256
+        run: node pec-v4/check-release.cjs
+      - name: Prepara la release e verifica di nuovo il file allegato
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" "$ASSET" --draft --latest=false --target "$TARGET" \
+            --title "LP PEC FACILE – Versione 4" --notes-file pec-v4/note.md
+          gh release download "$TAG" --pattern "$ASSET" --dir bozza
+          node pec-v4/check-release.cjs "bozza/$ASSET"
+          gh release edit "$TAG" --draft=false --latest=false
+      - name: Verifica il download pubblico senza autenticazione
+        run: |
+          set -euo pipefail
+          curl --retry 5 --retry-all-errors --retry-delay 4 --proto '=https' --proto-redir '=https' -fLsS \
+            "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/$TAG/$ASSET" -o pubblico.exe
+          node pec-v4/check-release.cjs pubblico.exe

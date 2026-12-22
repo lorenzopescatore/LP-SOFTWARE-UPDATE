@@ -1,0 +1,9 @@
+{
+  "app": "lp-pec-facile",
+  "version": "4",
+  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-pec-facile-v4/LP_PEC_FACILE.exe",
+  "sha256": "19ce5dcafd96e16ff09c46a7357e30bc5ed3885a026025ea13730c9486f5b596",
+  "size": 38978560,
+  "notes": "Versione 4. Banner nuove PEC più compatto e scorrimento automatico della Posta in arrivo. Archivi, credenziali e lettore invariati.",
+  "signature": "bEmJVpXP7bwzNmTXe+cO65YvF35XGE/qFrvatOKV6BVI25ugJAmlucSqQcC7rs8//xdUi+hfrf7mtUXTrKkWDA=="
+}
