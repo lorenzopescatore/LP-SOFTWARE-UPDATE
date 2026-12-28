@@ -1,0 +1,9 @@
+{
+  "app": "lp-pec-facile",
+  "version": "5",
+  "url": "https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-pec-facile-v5/LP_PEC_FACILE.exe",
+  "sha256": "162367327b1ae2f156fc0dd70c4184e368f0f1327f339ce370b046a5c0a820c2",
+  "size": 38978560,
+  "notes": "Versione 5. Tutte le nuove PEC in arrivo, comprese le ricevute degli esiti e dell'accettazione del deposito, attivano lo scorrimento automatico e l'avviso informativo. Archivi, credenziali e lettore invariati.",
+  "signature": "zTDLbwI/HqS+450dfyGZ+arI23N4uRCo7VF0gepCbKsBdZ2D1bkqGxx9dW1ODOAMOj9u9jSQx8uXKBh6sgkGDg=="
+}

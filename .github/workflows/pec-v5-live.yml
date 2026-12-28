@@ -1,0 +1,53 @@
+name: Verifica il canale pubblico LP PEC FACILE 5 su Windows
+on:
+  push:
+    branches: [pec-release-5]
+    paths: ['pec-v5/verifica.txt']
+permissions:
+  contents: read
+jobs:
+  collaudo:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    env:
+      EXE_SHA: 162367327b1ae2f156fc0dd70c4184e368f0f1327f339ce370b046a5c0a820c2
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Scarica la versione pubblica e controlla la firma del manifesto
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $url = 'https://github.com/lorenzopescatore/LP-SOFTWARE-UPDATE/releases/download/lp-pec-facile-v5/LP_PEC_FACILE.exe'
+          Invoke-WebRequest -Uri $url -OutFile 'LP_PEC_FACILE.exe' -MaximumRetryCount 3
+          node pec-v5/check-release.cjs LP_PEC_FACILE.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Firma o checksum non valido' }
+      - name: Verifica EXE, versione, finestra aggiornamenti e canale stabile attivo
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'Prova PEC 5')
+          $report = Join-Path $dir.FullName 'result.json'
+          $process = Start-Process -FilePath '.\LP_PEC_FACILE.exe' -ArgumentList ('--root "{0}" --self-test "{1}"' -f $dir.FullName, $report) -PassThru -Wait
+          if ($process.ExitCode -ne 0) { throw 'Test di avvio non riuscito' }
+          $r = Get-Content -Raw $report | ConvertFrom-Json
+          if ($r.release -cne '5' -or !$r.update_check -or !$r.worker_connected -or !$r.new_mail_viewport_check) { throw 'Esito incompleto' }
+          $tool = '.\LP_AGGIORNAMENTI\LP_PEC_AGGIORNA-5.exe'
+          $manifest = Get-Content -Raw 'pec-v5/stable.json' | ConvertFrom-Json
+          $success = $false
+          for ($i=0; $i -lt 12; $i++) {
+            $result = & $tool check | ConvertFrom-Json
+            if ($LASTEXITCODE -eq 0 -and $result.version -ceq '5' -and $result.newer -eq $false -and $result.signature -ceq $manifest.signature -and $result.size -eq $manifest.size) {
+              $success = $true
+              break
+            }
+            Start-Sleep -Seconds 10
+          }
+          if (!$success) { throw 'Manifesto del canale stabile non riconosciuto' }
+          Write-Host 'Canale verificato. Versione 5 riconosciuta come aggiornata dal componente distribuito.'
+      - name: Collaudo end-to-end con la Versione 4 pubblica e dati sintetici
+        shell: pwsh
+        run: |
+          powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File pec-v5/prova-passaggio.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Collaudo aggiornamento reale non completato' }
